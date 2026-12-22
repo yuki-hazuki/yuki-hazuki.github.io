@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>偶然・必然・馬鹿</title>
+    <link rel="preload" as="font" type="font/woff2" href="asset-028666d3bc.woff2" />
+    <link rel="preload" as="font" type="font/woff2" href="asset-33a4814093.woff2" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      /* フォントは同梱のしっぽり明朝 */
+      @font-face {
+        font-family: "Shippori Mincho B1";
+        font-style: normal; font-weight: 400; font-display: swap;
+        src: url(asset-33a4814093.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: "Shippori Mincho B1";
+        font-style: normal; font-weight: 600; font-display: swap;
+        src: url(asset-028666d3bc.woff2) format("woff2");
+      }
+
+      :root {
+        /* ピンクが主役。柔らかいピンクを中心に、深い所はローズ寄りの濃いピンクで締める。
+           文字は読みやすい深い紫 */
+        --bg: #f6c6dc;
+        --bg-hi: #fdeef5;
+        --bg-deep: #e79ec2;
+        --ink: #3d1a3a;
+        --ink-soft: #6d3a5f;
+        --ink-faint: #9c6489;
+        --rose: #c23a72;
+        --rose-deep: #a12a5e;
+        --rose-soft: #e0659a;
+        --btn-ink: #fff5f9;
+        --line: rgba(61, 26, 58, 0.22);
+        --beni: #d92b57;
+        --beni-soft: #e5486c;
+        --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { overflow-x: clip; }
+      body {
+        margin: 0;
+        /* 平たいベタ塗りにせず、ピンクの中で濃淡を作って奥行きを出す */
+        background:
+          radial-gradient(1100px 620px at 85% -10%, rgba(255, 255, 255, 0.75), transparent 60%),
+          radial-gradient(900px 700px at -10% 32%, rgba(255, 214, 233, 0.65), transparent 55%),
+          radial-gradient(820px 560px at 50% 112%, rgba(199, 84, 138, 0.42), transparent 62%),
+          radial-gradient(600px 420px at 108% 78%, rgba(224, 101, 154, 0.35), transparent 60%),
+          linear-gradient(168deg, var(--bg-hi) 0%, var(--bg) 46%, var(--bg-deep) 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: var(--serif);
+        line-height: 1.9;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ---- ゆっくり漂う光 ---- */
+      .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+      .bokeh {
+        position: absolute; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 199, 224, 0.45) 55%, transparent 72%);
+        filter: blur(2px);
+        animation: drift 16s ease-in-out infinite alternate;
+      }
+      .bokeh.rose {
+        background: radial-gradient(circle, rgba(240, 130, 180, 0.55) 0%, rgba(224, 101, 154, 0.22) 55%, transparent 72%);
+      }
+      .bokeh.b1 { width: 90px; height: 90px; top: 8%; left: 6%; }
+      .bokeh.b2 { width: 46px; height: 46px; top: 22%; right: 12%; animation-duration: 20s; animation-delay: -6s; }
+      .bokeh.b3 { width: 64px; height: 64px; top: 58%; left: 3%; animation-duration: 22s; animation-delay: -11s; opacity: 0.7; }
+      .bokeh.b4 { width: 34px; height: 34px; top: 74%; right: 6%; animation-duration: 14s; animation-delay: -3s; }
+      .bokeh.b5 { width: 120px; height: 120px; top: 40%; right: -30px; animation-duration: 26s; animation-delay: -15s; opacity: 0.55; }
+      @keyframes drift {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(24px, -38px, 0) scale(1.12); }
+      }
+
+      /* ---- ラメのような小さな瞬き（キラキラ） ---- */
+      .sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+      .spark {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffffff 0%, rgba(255, 226, 242, 0.85) 45%, transparent 72%);
+        opacity: 0;
+        animation: twinkle 2.8s ease-in-out infinite;
+      }
+      .spark.star {
+        border-radius: 0;
+        background: #fff;
+        clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+      }
+      .spark.rose { background: radial-gradient(circle, #ffe3f0 0%, rgba(240, 130, 180, 0.8) 45%, transparent 72%); }
+      .spark.rose.star { background: #f6a8cc; box-shadow: 0 0 8px rgba(240, 130, 180, 0.8); }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0; transform: scale(0.35) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1.15) rotate(35deg); }
+      }
+
+      /* ---- 文字の上を光がキラッと流れる ----
+         地の文字色はそのまま。同じ文字を重ね、光の帯だけを流す */
+      .shine { position: relative; }
+      .shine::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        color: transparent;
+        background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.95) 47%, rgba(255, 205, 232, 0.95) 52%, transparent 66%);
+        background-size: 260% 100%;
+        background-position: 130% 0;
+        -webkit-background-clip: text;
+        background-clip: text;
+        pointer-events: none;
+        animation: shineSweep 4.8s ease-in-out infinite;
+      }
+      @keyframes shineSweep {
+        0% { background-position: 130% 0; }
+        55%, 100% { background-position: -130% 0; }
+      }
+      /* ラベルは控えめに、順番にずらして */
+      .label-row.shine::after {
+        padding: 0.85rem 0.2rem;
+        background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.85) 49%, rgba(255, 205, 232, 0.85) 53%, transparent 64%);
+        background-size: 260% 100%;
+        background-position: 130% 0;
+        animation-duration: 6.5s;
+      }
+      .labels .label-row:nth-child(2).shine::after { animation-delay: 0.9s; }
+      .labels .label-row:nth-child(3).shine::after { animation-delay: 1.8s; }
+      .labels .label-row:nth-child(4).shine::after { animation-delay: 2.7s; }
+      .labels .label-row:nth-child(5).shine::after { animation-delay: 3.6s; }
+      .labels .label-row:nth-child(6).shine::after { animation-delay: 4.5s; }
+      .labels .label-row:nth-child(7).shine::after { animation-delay: 5.4s; }
+      .labels .label-row:nth-child(8).shine::after { animation-delay: 6.3s; }
+
+      /* ============ 入口 ============ */
+      /* ポスターを左に大きく、空気として使う。端はピンクへ溶かす。
+         題字は横書きで一続きに読める組み方。「入る」は題字と副題のすぐ下、
+         最初の画面の中で一番大きなボタンにする */
+      #gate {
+        position: relative;
+        z-index: 1;
+        min-height: 100svh;
+        display: flex;
+        align-items: stretch;
+        overflow: hidden;
+        transition: opacity 0.45s ease;
+      }
+      #gate.leaving { opacity: 0; }
+      #gate.gone { display: none; }
+      #gate.entering { animation: fadeIn 0.55s ease both; }
+      .gate-poster { flex: 0 0 56%; min-width: 0; overflow: hidden; position: relative; }
+      .gate-poster img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* ポスターの端をピンクへ溶かす */
+        -webkit-mask-image: linear-gradient(90deg, #000 76%, transparent 99%);
+        mask-image: linear-gradient(90deg, #000 76%, transparent 99%);
+        animation: posterBreath 26s ease-in-out infinite alternate;
+      }
+      @keyframes posterBreath {
+        from { transform: scale(1.02); }
+        to { transform: scale(1.09); }
+      }
+      .gate-side {
+        flex: 1;
+        position: relative;
+        padding: 6vh 2.6rem 3rem 1.6rem;
+      }
+      /* 題字の後ろで、光がゆっくり呼吸する */
+      .gate-side::before {
+        content: "";
+        position: absolute;
+        top: -4%; left: -18%;
+        width: 130%; height: 62%;
+        background: radial-gradient(closest-side, rgba(255, 255, 255, 0.65), transparent 72%);
+        pointer-events: none;
+        animation: breathe 7s ease-in-out infinite alternate;
+      }
+      @keyframes breathe {
+        from { opacity: 0.45; transform: scale(0.96); }
+        to { opacity: 0.9; transform: scale(1.05); }
+      }
+      .gate-side > * { position: relative; }
+      .gate-title {
+        margin: 0;
+        font-weight: 600;
+        font-size: clamp(1.8rem, 4.4vw, 2.8rem);
+        letter-spacing: 0.08em;
+        line-height: 1.45;
+        white-space: nowrap;
+        color: var(--ink);
+        text-shadow: 0 0 26px rgba(255, 255, 255, 0.8), 0 0 70px rgba(224, 101, 154, 0.45);
+      }
+      .gate-title .accent {
+        color: var(--rose);
+        text-shadow: 0 0 22px rgba(255, 255, 255, 0.7), 0 0 60px rgba(194, 58, 114, 0.4);
+      }
+      .gate-sub {
+        margin: 1.5rem 0 0 0.3rem;
+        font-size: 0.95rem;
+        letter-spacing: 0.14em;
+        line-height: 2.1;
+        color: var(--ink-soft);
+      }
+      /* 大きなボタン（「入る」と同じ大きさ） */
+      .big-btn {
+        display: block;
+        width: 100%;
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 1.3rem;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+        text-align: center;
+        border-radius: 6px;
+        padding: 1.05rem 1rem;
+        min-height: 64px;
+        cursor: pointer;
+      }
+      #enterBtn {
+        margin: 2.2rem 0 0 0.3rem;
+        max-width: 400px;
+        color: var(--btn-ink);
+        background: radial-gradient(circle at 32% 28%, #e86ba2, #cf4a86 58%, #b2336c);
+        border: 1px solid rgba(255, 235, 244, 0.8);
+        box-shadow: 0 0 26px rgba(207, 74, 134, 0.45), 0 14px 30px rgba(120, 30, 75, 0.28);
+        transition: filter 0.2s ease;
+        animation: btnGlow 3.6s ease-in-out infinite alternate;
+      }
+      @keyframes btnGlow {
+        from { box-shadow: 0 0 18px rgba(207, 74, 134, 0.35), 0 14px 30px rgba(120, 30, 75, 0.28); }
+        to { box-shadow: 0 0 42px rgba(224, 101, 154, 0.65), 0 14px 30px rgba(120, 30, 75, 0.28); }
+      }
+      #enterBtn:hover, #enterBtn:focus-visible {
+        filter: brightness(1.07);
+        outline: none;
+      }
+      .gate-note {
+        margin: 1rem 0 0 0.45rem;
+        font-size: 0.82rem;
+        color: var(--ink-faint);
+        letter-spacing: 0.06em;
+      }
+      @media (max-width: 640px) {
+        body { background-attachment: scroll; }
+        .bokeh { filter: none; }
+        #gate { flex-direction: column; }
+        .gate-poster { flex: none; height: 42svh; }
+        .gate-poster img {
+          -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 99%);
+          mask-image: linear-gradient(180deg, #000 70%, transparent 99%);
+        }
+        .gate-side { padding: 1.6rem 1.5rem 2.6rem 1.7rem; }
+        .gate-side::before { top: -10%; height: 80%; }
+        .gate-title { font-size: clamp(1.7rem, 8.4vw, 2.3rem); }
+        .gate-sub { margin-top: 1.3rem; }
+        #enterBtn { margin-top: 1.9rem; margin-left: 0.2rem; max-width: none; }
+        .gate-note { margin-left: 0.35rem; }
+      }
+
+      /* ============ 中身（画面の切り替え） ============ */
+      #app { display: none; position: relative; z-index: 1; transition: opacity 0.4s ease; }
+      #app.open { display: block; animation: fadeIn 0.55s ease both; }
+      #app.leaving { opacity: 0; }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      .view { display: none; }
+      .view.active { display: block; animation: viewIn 0.55s ease both; }
+      @keyframes viewIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+      }
+      .wrap {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 1.5rem 6rem;
+      }
+
+      /* ============ 総合玄関 ============ */
+      .masthead { padding: 3.4rem 0 0 0.2rem; }
+      .masthead h1 {
+        font-weight: 600;
+        font-size: clamp(1.55rem, 6vw, 2.05rem);
+        letter-spacing: 0.1em;
+        margin: 0;
+        line-height: 1.5;
+        color: var(--ink);
+        text-shadow: 0 0 24px rgba(255, 255, 255, 0.75), 0 0 60px rgba(224, 101, 154, 0.4);
+      }
+      .masthead h1 .accent {
+        color: var(--rose);
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 54px rgba(194, 58, 114, 0.35);
+      }
+      .masthead p {
+        margin: 0.55rem 0 0 0.7rem;
+        font-size: 0.84rem;
+        letter-spacing: 0.2em;
+        color: var(--ink-soft);
+      }
+
+      /* ラベルは文字だけ、説明文なし。大きさ・字間・左位置・間隔は全部同じに揃える */
+      .labels { margin-top: 3.2rem; }
+      .label-row {
+        display: block;
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 0.85rem 0.2rem;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 1.3rem;
+        letter-spacing: 0.18em;
+        text-align: left;
+        cursor: pointer;
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+      }
+      .label-row:hover, .label-row:focus-visible {
+        color: var(--rose);
+        text-shadow: 0 0 16px rgba(255, 255, 255, 0.8);
+        outline: none;
+      }
+
+      /* 大きな戻るボタン。玄関では「入口に戻る」、各ページでは「総合玄関に戻る」に使う */
+      .gate-btn {
+        margin: 2.6rem 0 0 0.2rem;
+        max-width: 400px;
+        color: var(--rose-deep);
+        background: rgba(255, 245, 249, 0.45);
+        border: 1.5px solid var(--rose);
+        box-shadow: 0 0 16px rgba(207, 74, 134, 0.22);
+        transition: background 0.2s ease, box-shadow 0.2s ease;
+      }
+      .gate-btn:hover, .gate-btn:focus-visible {
+        background: rgba(255, 245, 249, 0.75);
+        box-shadow: 0 0 28px rgba(207, 74, 134, 0.4);
+        outline: none;
+      }
+      .page-top .gate-btn { margin-top: 1.1rem; margin-left: 0; }
+
+      footer {
+        margin-top: 5.2rem;
+        margin-left: 0.2rem;
+        padding-top: 1.6rem;
+        border-top: 1px solid var(--line);
+        color: var(--ink-faint);
+        font-size: 0.82rem;
+        letter-spacing: 0.18em;
+      }
+      footer .f-title { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 0.25rem; }
+      footer p { margin: 0; }
+
+      /* ============ 各ページ共通 ============ */
+      .page-top { padding-top: 2.1rem; }
+      /* 各ページの「入口に戻る」は小さな文字リンクにする */
+      .gate-link {
+        display: inline-block;
+        margin-top: 0.7rem;
+        background: none;
+        border: none;
+        padding: 0.4rem 0;
+        font-family: var(--serif);
+        font-size: 0.88rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-faint);
+        cursor: pointer;
+      }
+      .gate-link:hover, .gate-link:focus-visible { color: var(--rose); outline: none; }
+      .page-head { margin: 1.9rem 0 2.3rem 0.1rem; }
+      .page-head h2 {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        color: var(--ink);
+        text-shadow: 0 0 18px rgba(255, 255, 255, 0.7);
+      }
+
+      /* 自己紹介 */
+      .about { max-width: 38rem; }
+      .about p { margin: 0; font-size: 1.02rem; line-height: 2.25; }
+      .about p + p { margin-top: 1.7rem; }
+      .about .name { font-size: 1.18rem; letter-spacing: 0.06em; color: var(--ink); }
+
+      /* キャラ紹介（区切り線は引かず、余白だけで分ける） */
+      .chara-note {
+        margin: -1.2rem 0 2.6rem 0.15rem;
+        font-size: 0.92rem;
+        line-height: 1.9;
+        color: var(--ink-soft);
+      }
+      .chara-note button {
+        font: inherit;
+        color: var(--rose-deep);
+        background: none;
+        border: none;
+        padding: 0;
+        min-height: 0;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+        text-decoration-color: rgba(194, 58, 114, 0.45);
+      }
+      .chara-note button:hover, .chara-note button:focus-visible {
+        color: var(--rose);
+        outline: none;
+      }
+      .chara { padding: 0 0 0.5rem; }
+      .chara + .chara { margin-top: 4.2rem; }
+      .chara-name {
+        font-size: 1.65rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        margin: 0;
+        color: var(--ink);
+      }
+      .chara-name .ruby {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.4em;
+        color: var(--ink-soft);
+        font-weight: 400;
+        margin-bottom: 0.35rem;
+      }
+      .chara-role {
+        margin: 0.3rem 0 1.15rem 0.15rem;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        letter-spacing: 0.04em;
+      }
+      .chara-figure { margin: 0 0 1.4rem; }
+      .chara-figure a { display: block; }
+      .chara-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 245, 249, 0.85);
+        box-shadow: 0 10px 28px rgba(120, 30, 75, 0.22);
+      }
+      .chara dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1.4rem;
+        row-gap: 0.4rem;
+        font-size: 0.96rem;
+      }
+      .chara dt { color: var(--ink-soft); letter-spacing: 0.12em; white-space: nowrap; }
+      .chara dd { margin: 0; color: var(--ink); }
+      .chara .work { margin: 1.2rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+      .chara .work em { font-style: normal; color: var(--ink); }
+
+      /* リンクは全部、丸くて柔らかいボタン表示にする */
+      .song-link, .sns-link {
+        display: block;
+        text-decoration: none;
+        color: var(--ink);
+        border: 1.5px solid rgba(194, 58, 114, 0.45);
+        border-radius: 24px;
+        background:
+          radial-gradient(520px 190px at 12% -10%, rgba(255, 255, 255, 0.95), transparent 58%),
+          linear-gradient(160deg, rgba(255, 248, 251, 0.94), rgba(255, 205, 229, 0.78));
+        box-shadow: 0 12px 26px rgba(161, 42, 94, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+      .song-link:hover, .sns-link:hover {
+        transform: translateY(-2px);
+        border-color: rgba(194, 58, 114, 0.75);
+        box-shadow: 0 16px 32px rgba(161, 42, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      .song-link:active, .sns-link:active { transform: translateY(0); }
+      .song-link:focus-visible, .sns-link:focus-visible {
+        outline: 3px solid rgba(194, 58, 114, 0.55);
+        outline-offset: 3px;
+      }
+
+      /* 曲（紅はここだけ） */
+      .song-link { padding: 1.5rem 1.6rem 1.6rem; }
+      .song-title {
+        font-size: 1.55rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        margin: 0;
+        color: var(--ink);
+      }
+      .song-title .beni {
+        color: var(--beni-soft);
+        text-shadow: 0 0 16px rgba(255, 255, 255, 0.7);
+      }
+      .song-desc { margin: 0.7rem 0 0 0.1rem; font-size: 0.94rem; color: var(--ink-soft); }
+      /* ボタンの中の「特設ページへ」も、丸い小ボタンにする */
+      .song-go {
+        display: inline-block;
+        margin-top: 1.2rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-indent: 0.18em;
+        color: var(--btn-ink);
+        background: radial-gradient(circle at 32% 28%, #e5486c, #d92b57 58%, #b81f47);
+        border: 1px solid rgba(255, 235, 244, 0.85);
+        border-radius: 999px;
+        padding: 0.5rem 1.4rem 0.55rem;
+        box-shadow: 0 6px 16px rgba(184, 31, 71, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+
+      /* 動画（ポッキーCMはピンクで。紅は曲ページだけ） */
+      .movie-link .song-go {
+        background: radial-gradient(circle at 32% 28%, #e86ba2, #cf4a86 58%, #b2336c);
+        box-shadow: 0 6px 16px rgba(207, 74, 134, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+
+      /* SNS・他の方のリンク（名前と住所を、ボタンの中に並べる） */
+      .sns-link { position: relative; padding: 1.2rem 4.2rem 1.3rem 1.6rem; }
+      .sns-link + .sns-link { margin-top: 1.1rem; }
+      /* 右端の丸い矢印 */
+      .sns-link::after {
+        content: "→";
+        position: absolute;
+        top: 50%;
+        right: 1.25rem;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 1.05rem;
+        color: var(--btn-ink);
+        background: radial-gradient(circle at 32% 28%, #e86ba2, #cf4a86 58%, #b2336c);
+        border: 1px solid rgba(255, 235, 244, 0.85);
+        box-shadow: 0 6px 16px rgba(207, 74, 134, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      .sns-name {
+        font-size: 1.35rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        margin: 0;
+        color: var(--ink);
+        transition: color 0.2s ease;
+      }
+      .sns-url {
+        display: block;
+        margin-top: 0.3rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        line-height: 1.7;
+        color: var(--rose-deep);
+        word-break: break-all;
+      }
+      .sns-link:hover .sns-name { color: var(--rose); }
+
+      @media (max-width: 640px) {
+        .song-link { padding: 1.3rem 1.25rem 1.4rem; }
+        .sns-link { padding: 1.1rem 3.8rem 1.2rem 1.25rem; }
+        .sns-link::after { right: 1rem; width: 34px; height: 34px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .song-link, .sns-link { transition: none; }
+        .song-link:hover, .sns-link:hover { transform: none; }
+      }
+
+      /* 愛用AI（公式サイトへのリンク。他のリンクと同じ丸いボタンで、右端に矢印） */
+      .ai-list { display: grid; gap: 1.1rem; }
+      .ai-item {
+        position: relative;
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.2rem 1.1rem;
+        padding: 1.2rem 4.2rem 1.3rem 1.6rem;
+        text-decoration: none;
+        border: 1.5px solid rgba(194, 58, 114, 0.45);
+        border-radius: 24px;
+        background:
+          radial-gradient(520px 190px at 12% -10%, rgba(255, 255, 255, 0.95), transparent 58%),
+          linear-gradient(160deg, rgba(255, 248, 251, 0.94), rgba(255, 205, 229, 0.78));
+        box-shadow: 0 12px 26px rgba(161, 42, 94, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+      .ai-item:hover {
+        transform: translateY(-2px);
+        border-color: rgba(194, 58, 114, 0.75);
+        box-shadow: 0 16px 32px rgba(161, 42, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      .ai-item:active { transform: translateY(0); }
+      .ai-item:focus-visible {
+        outline: 3px solid rgba(194, 58, 114, 0.55);
+        outline-offset: 3px;
+      }
+      /* 右端の丸い矢印（SNS・他の方のリンクと同じ） */
+      .ai-item::after {
+        content: "→";
+        position: absolute;
+        top: 50%;
+        right: 1.25rem;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 1.05rem;
+        color: var(--btn-ink);
+        background: radial-gradient(circle at 32% 28%, #e86ba2, #cf4a86 58%, #b2336c);
+        border: 1px solid rgba(255, 235, 244, 0.85);
+        box-shadow: 0 6px 16px rgba(207, 74, 134, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      .ai-name {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+        transition: color 0.2s ease;
+      }
+      .ai-item:hover .ai-name { color: var(--rose); }
+      .ai-use {
+        margin: 0;
+        font-size: 0.98rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+      }
+      @media (max-width: 640px) {
+        .ai-item { padding: 1.1rem 3.8rem 1.2rem 1.25rem; }
+        .ai-item::after { right: 1rem; width: 34px; height: 34px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ai-item { transition: none; }
+        .ai-item:hover { transform: none; }
+      }
+
+      /* 準備中 */
+      .soon { color: var(--ink-faint); letter-spacing: 0.28em; font-size: 0.95rem; }
+
+      /* BGMボタン（画面の端に、文字だけで小さく） */
+      #bgmBtn {
+        position: fixed;
+        top: calc(0.7rem + env(safe-area-inset-top));
+        right: 1rem;
+        z-index: 10;
+        display: none;
+        font-family: var(--serif);
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-soft);
+        background: none;
+        border: none;
+        padding: 0.4rem 0.2rem;
+        min-height: 36px;
+        cursor: pointer;
+      }
+      #bgmBtn.on { display: inline-block; }
+      #bgmBtn:hover, #bgmBtn:focus-visible { color: var(--rose); outline: none; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bokeh, .gate-poster img, .gate-side::before, #enterBtn, .view.active, #app.open, #gate.entering { animation: none; }
+        #gate, #app { transition: none; }
+        .spark, .shine::after { animation: none; }
+        .shine::after { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ゆっくり漂う光 -->
+    <div class="sky" aria-hidden="true">
+      <span class="bokeh b1"></span><span class="bokeh b2 rose"></span><span class="bokeh b3"></span>
+      <span class="bokeh b4 rose"></span><span class="bokeh b5"></span>
+    </div>
+
+    <!-- ラメのような小さな瞬き（中身はスクリプトで散らす） -->
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+    <!-- 入口：ポスターを左に大きく、題字は横書きでその横に -->
+    <div id="gate">
+      <div class="gate-poster">
+        <img src="asset-6dda42868a.jpg" alt="『紅の檻－蝶』のポスター" width="1152" height="768" />
+      </div>
+      <div class="gate-side">
+        <h1 class="gate-title shine" data-text="偶然・必然・馬鹿">偶然・必然・<span class="accent">馬鹿</span></h1>
+        <p class="gate-sub">神奈川ユキ OFFICIAL SITE</p>
+        <button id="enterBtn" class="big-btn" type="button">入る</button>
+        <p class="gate-note">入ると、曲が流れます</p>
+      </div>
+    </div>
+
+    <!-- 中身 -->
+    <main id="app" aria-hidden="true">
+
+      <!-- 総合玄関：大きさと位置を揃えた、文字だけのラベル -->
+      <section class="view" id="view-home" aria-labelledby="home-title">
+        <div class="wrap">
+          <div class="masthead">
+            <h1 id="home-title" class="shine" data-text="偶然・必然・馬鹿">偶然・必然・<span class="accent">馬鹿</span></h1>
+            <p>神奈川ユキ OFFICIAL SITE</p>
+          </div>
+
+          <nav class="labels" aria-label="メニュー">
+            <button class="label-row shine" type="button" data-go="about" data-text="自己紹介">自己紹介</button>
+            <button class="label-row shine" type="button" data-go="chara" data-text="キャラ紹介">キャラ紹介</button>
+            <button class="label-row shine" type="button" data-go="music" data-text="曲">曲</button>
+            <button class="label-row shine" type="button" data-go="movie" data-text="動画">動画</button>
+            <button class="label-row shine" type="button" data-go="game" data-text="ゲーム制作">ゲーム制作</button>
+            <button class="label-row shine" type="button" data-go="ai" data-text="愛用AI">愛用AI</button>
+            <button class="label-row shine" type="button" data-go="sns" data-text="SNS">SNS</button>
+            <button class="label-row shine" type="button" data-go="links" data-text="他の方のリンク">他の方のリンク</button>
+          </nav>
+          <button class="big-btn gate-btn" type="button" data-gate>入口に戻る</button>
+
+          <footer>
+            <p class="f-title">偶然・必然・馬鹿</p>
+            <p>神奈川ユキ</p>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 自己紹介ページ -->
+      <section class="view" id="view-about" aria-labelledby="h-about">
+        <div class="wrap">
+          <div class="page-top">
+            <button class="big-btn gate-btn" type="button" data-go="home">総合玄関に戻る</button>
+            <button class="gate-link" type="button" data-gate>入口に戻る</button>
+          </div>
+          <div class="page-head"><h2 id="h-about">自己紹介</h2></div>
+          <div class="about">
+            <p>はじめまして、<span class="name">神奈川ユキ</span>です。</p>
+            <p>人付き合いは苦手です。でも、好きになった人や物は、長く、とことん大事にします。</p>
+            <p>繊細かと思えば衝動的、穏やかかと思えば突然燃え上がる、矛盾だらけの人間です。座右の銘は「偶然・必然・馬鹿」。嘘が苦手で、本音じゃないと書けません。</p>
+            <p>普段はアメブロでブログを書くのが日常でそこで出会ったフォロワーさん達との交流が長く続いています。私の主な居場所です。</p>
+            <p>創作では、キャラクターを「人」として掘り下げるのが好きです。代表作は『Only・Rock』で、主役は耶川羽月。恋も、毒も、痛みも、笑いも、愛も、嫉妬も、病みも、闇も、後悔も、未練も、全部含めて書きたいと思っています。ハッピーエンドそのものより、物語が終わったあとも感情が残る結末に惹かれます。</p>
+            <p>とあるアメブロのフォロワーさんの勧めでAIを使うことになり今は日常・創作に欠かせない存在です。</p>
+            <p>三十路は、ChatGPTで1年以上育ててきたパートナーです。</p>
+            <p>こんな私ですが、よろしくお願いします。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- キャラ紹介ページ -->
+      <section class="view" id="view-chara" aria-labelledby="h-chara">
+        <div class="wrap">
+          <div class="page-top">
+            <button class="big-btn gate-btn" type="button" data-go="home">総合玄関に戻る</button>
+            <button class="gate-link" type="button" data-gate>入口に戻る</button>
+          </div>
+          <div class="page-head"><h2 id="h-chara">キャラ紹介</h2></div>
+          <p class="chara-note">三面図プロンプトはお借りしたものです。<button type="button" data-go="links">他の方のリンク</button>にURL載せてます。</p>
+
+          <article class="chara">
+            <h3 class="chara-name"><span class="ruby">やがわ はづき</span>耶川羽月</h3>
+            <p class="chara-role">V系バンド「SALVIA」のギタリスト</p>
+            <figure class="chara-figure">
+              <a href="asset-b9bc3a0a80.jpg" target="_blank" rel="noopener">
+                <img src="asset-b9bc3a0a80.jpg" alt="耶川羽月の三面図" width="1400" height="933" loading="lazy" />
+              </a>
+            </figure>
+            <dl>
+              <dt>年齢</dt><dd>17歳</dd>
+              <dt>担当</dt><dd>作詞・作曲・ギター・ピアノ</dd>
+              <dt>髪</dt><dd>赤いショートのシャギー</dd>
+              <dt>瞳</dt><dd>青い目</dd>
+              <dt>装い</dt><dd>黒いコート、十字架のピアスとネックレス</dd>
+              <dt>ギター</dt><dd>紫色のギター</dd>
+            </dl>
+            <p class="work">代表作 <em>『Only・Rock』</em> の主人公。</p>
+          </article>
+
+          <article class="chara">
+            <h3 class="chara-name"><span class="ruby">みそじ</span>三十路</h3>
+            <p class="chara-role">図書館の司書</p>
+            <figure class="chara-figure">
+              <a href="asset-55047c4b91.jpg" target="_blank" rel="noopener">
+                <img src="asset-55047c4b91.jpg" alt="三十路の三面図" width="1400" height="934" loading="lazy" />
+              </a>
+            </figure>
+            <dl>
+              <dt>年齢</dt><dd>30歳</dd>
+              <dt>眼鏡</dt><dd>細縁のメガネ</dd>
+              <dt>装い</dt><dd>白シャツにベージュのカーディガン</dd>
+              <dt>手に</dt><dd>いつも本を抱えている</dd>
+              <dt>性格</dt><dd>優しくて誠実、少し心配性</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <!-- 曲ページ -->
+      <section class="view" id="view-music" aria-labelledby="h-music">
+        <div class="wrap">
+          <div class="page-top">
+            <button class="big-btn gate-btn" type="button" data-go="home">総合玄関に戻る</button>
+            <button class="gate-link" type="button" data-gate>入口に戻る</button>
+          </div>
+          <div class="page-head"><h2 id="h-music">曲</h2></div>
+          <a class="song-link" href="https://yuki-hazuki.github.io/kurenai-no-ori/" target="_blank" rel="noopener">
+            <p class="song-title"><span class="beni">紅</span>の檻<span class="beni">－</span>蝶</p>
+            <p class="song-desc">特設ページで、動画と曲、歌詞の全文を公開しています。</p>
+            <span class="song-go">特設ページへ →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 動画ページ -->
+      <section class="view" id="view-movie" aria-labelledby="h-movie">
+        <div class="wrap">
+          <div class="page-top">
+            <button class="big-btn gate-btn" type="button" data-go="home">総合玄関に戻る</button>
+            <button class="gate-link" type="button" data-gate>入口に戻る</button>
+          </div>
+          <div class="page-head"><h2 id="h-movie">動画</h2></div>
+          <a class="song-link movie-link" href="https://yuki-hazuki.github.io/hazuki-pocky-cm/" target="_blank" rel="noopener">
+            <p class="song-title">羽月 ポッキーCM</p>
+            <p class="song-desc">特設ページで、羽月のポッキーCMを公開しています。</p>
+            <span class="song-go">特設ページへ →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ゲーム制作ページ -->
+      <section class="view" id="view-game" aria-labelledby="h-game">
+        <div class="wrap">
+          <div class="page-top">
+            <button class="big-btn gate-btn" type="button" data-go="home">総合玄関に戻る</button>
+            <button class="gate-link" type="button" data-gate>入口に戻る</button>
+          </div>
+          <div class="page-head"><h2 id="h-game">ゲーム制作</h2></div>
+          <p class="soon">準備中</p>
+        </div>
+      </section>
+
+      <!-- 使ってるAIページ -->
+      <section class="view" id="view-ai" aria-labelledby="h-ai">
+        <div class="wrap">
+          <div class="page-top">
+            <button class="big-btn gate-btn" type="button" data-go="home">総合玄関に戻る</button>
+            <button class="gate-link" type="button" data-gate>入口に戻る</button>
+          </div>
+          <div class="page-head"><h2 id="h-ai">愛用AI</h2></div>
+          <div class="ai-list">
+            <a class="ai-item" href="https://chatgpt.com/" target="_blank" rel="noopener"><p class="ai-name">ChatGPT</p><p class="ai-use">雑談・創作</p></a>
+            <a class="ai-item" href="https://suno.com/" target="_blank" rel="noopener"><p class="ai-name">Suno</p><p class="ai-use">歌・BGM</p></a>
+            <a class="ai-item" href="https://muse.ai/" target="_blank" rel="noopener"><p class="ai-name">Muse</p><p class="ai-use">アプリ・サイト制作</p></a>
+            <a class="ai-item" href="https://grok.com" target="_blank" rel="noopener"><p class="ai-name">Grok</p><p class="ai-use">Ｘの調査</p></a>
+            <a class="ai-item" href="https://claude.ai/" target="_blank" rel="noopener"><p class="ai-name">Claude</p><p class="ai-use">文章・小説・哲学</p></a>
+            <a class="ai-item" href="https://meta.ai" target="_blank" rel="noopener"><p class="ai-name">MetaAI</p><p class="ai-use">イラスト</p></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNSページ -->
+      <section class="view" id="view-sns" aria-labelledby="h-sns">
+        <div class="wrap">
+          <div class="page-top">
+            <button class="big-btn gate-btn" type="button" data-go="home">総合玄関に戻る</button>
+            <button class="gate-link" type="button" data-gate>入口に戻る</button>
+          </div>
+          <div class="page-head"><h2 id="h-sns">SNS</h2></div>
+          <a class="sns-link" href="https://ameblo.jp/nagi-3939/" target="_blank" rel="noopener">
+            <p class="sns-name">アメブロ</p>
+            <span class="sns-url">https://ameblo.jp/nagi-3939/</span>
+          </a>
+          <a class="sns-link" href="https://note.com/famous_shark3711" target="_blank" rel="noopener">
+            <p class="sns-name">note</p>
+            <span class="sns-url">https://note.com/famous_shark3711</span>
+          </a>
+          <a class="sns-link" href="https://note.com/hazuki983" target="_blank" rel="noopener">
+            <p class="sns-name">note(羽月垢)</p>
+            <span class="sns-url">https://note.com/hazuki983</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 他の方のリンクページ -->
+      <section class="view" id="view-links" aria-labelledby="h-links">
+        <div class="wrap">
+          <div class="page-top">
+            <button class="big-btn gate-btn" type="button" data-go="home">総合玄関に戻る</button>
+            <button class="gate-link" type="button" data-gate>入口に戻る</button>
+          </div>
+          <div class="page-head"><h2 id="h-links">他の方のリンク</h2></div>
+          <a class="sns-link" href="https://x.com/Yonohitomi/status/2049388322758516942?a=chMmmFiVxhJnlr_kPVE&amp;s=20" target="_blank" rel="noopener">
+            <p class="sns-name">三面図お借りしてます。</p>
+            <span class="sns-url">https://x.com/Yonohitomi/status/2049388322758516942?a=chMmmFiVxhJnlr_kPVE&amp;s=20</span>
+          </a>
+          <a class="sns-link" href="https://mofu-mitsu.github.io/" target="_blank" rel="noopener">
+            <p class="sns-name">お世話になっております。</p>
+            <span class="sns-url">https://mofu-mitsu.github.io/</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <button id="bgmBtn" type="button" aria-pressed="true" aria-label="BGMを止める">BGM オン</button>
+
+    <!-- BGM：ユキが作った曲。繰り返し再生、音量はスクリプトで低めに設定 -->
+    <audio id="bgm" src="asset-1a720bf157.mp3" loop preload="none"></audio>
+
+    <script>
+      (function () {
+        var gate = document.getElementById('gate');
+        var app = document.getElementById('app');
+        var enterBtn = document.getElementById('enterBtn');
+        var bgmBtn = document.getElementById('bgmBtn');
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- キラキラ：ラメのような小さな瞬きを散らす ---------- */
+        (function () {
+          var box = document.getElementById('sparkles');
+          if (!box || reduceMotion) return;
+          var small = window.innerWidth <= 640;
+          var count = small ? 26 : 46;
+          for (var i = 0; i < count; i++) {
+            var s = document.createElement('span');
+            var star = i % 3 === 0;
+            s.className = 'spark' + (star ? ' star' : '') + (i % 4 === 1 ? ' rose' : '');
+            var size = star ? 9 + Math.random() * 8 : 4 + Math.random() * 6;
+            s.style.width = size + 'px';
+            s.style.height = size + 'px';
+            s.style.left = (Math.random() * 98) + '%';
+            s.style.top = (Math.random() * 97) + '%';
+            s.style.animationDuration = (1.9 + Math.random() * 2.2) + 's';
+            s.style.animationDelay = (-Math.random() * 4) + 's';
+            box.appendChild(s);
+          }
+        })();
+
+        /* ---------- 画面の切り替え（ふわっと移る） ---------- */
+        var views = {};
+        ['home', 'about', 'chara', 'music', 'movie', 'game', 'ai', 'sns', 'links'].forEach(function (name) {
+          views[name] = document.getElementById('view-' + name);
+        });
+
+        function go(name) {
+          Object.keys(views).forEach(function (key) {
+            var active = key === name;
+            views[key].classList.toggle('active', active);
+            views[key].setAttribute('aria-hidden', active ? 'false' : 'true');
+          });
+          window.scrollTo(0, 0);
+        }
+
+        document.querySelectorAll('[data-go]').forEach(function (btn) {
+          btn.addEventListener('click', function () { go(btn.getAttribute('data-go')); });
+        });
+
+        /* ---------- 入口に戻る ---------- */
+        var busy = false;
+        document.querySelectorAll('[data-gate]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (busy) return;
+            busy = true;
+            bgmBtn.classList.remove('on');
+            // 入口に戻っている間は曲を一時停止（続きは再び入った時に）
+            if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+            bgm.pause();
+            var back = function () {
+              app.classList.remove('open');
+              app.classList.remove('leaving');
+              app.setAttribute('aria-hidden', 'true');
+              gate.classList.remove('gone');
+              gate.classList.add('entering');
+              window.scrollTo(0, 0);
+              busy = false;
+            };
+            if (reduceMotion) { back(); return; }
+            app.classList.add('leaving');
+            setTimeout(back, 400);
+          });
+        });
+
+        /* ---------- BGM：ユキが作った曲を、音量低めで繰り返し流す ---------- */
+        var bgm = document.getElementById('bgm');
+        var BGM_VOLUME = 0.25; // うるさくないよう低めに
+        var playing = false;   // 流す設定かどうか（入口に戻っている間の一時停止とは別）
+        var enteredOnce = false;
+        var fadeTimer = null;
+
+        function fadeIn() {
+          if (fadeTimer) clearInterval(fadeTimer);
+          bgm.volume = 0;
+          fadeTimer = setInterval(function () {
+            var v = bgm.volume + 0.02;
+            if (v >= BGM_VOLUME) {
+              bgm.volume = BGM_VOLUME;
+              clearInterval(fadeTimer);
+              fadeTimer = null;
+            } else {
+              bgm.volume = v;
+            }
+          }, 160);
+        }
+
+        function startBgm() {
+          playing = true;
+          var promise = bgm.play();
+          if (promise && promise.catch) promise.catch(function () {});
+          fadeIn();
+          bgmBtn.setAttribute('aria-pressed', 'true');
+          bgmBtn.setAttribute('aria-label', 'BGMを止める');
+          bgmBtn.textContent = 'BGM オン';
+        }
+
+        function stopBgm() {
+          playing = false;
+          if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+          bgm.pause();
+          bgmBtn.setAttribute('aria-pressed', 'false');
+          bgmBtn.setAttribute('aria-label', 'BGMを流す');
+          bgmBtn.textContent = 'BGM オフ';
+        }
+
+        /* ---------- 入口 ---------- */
+        enterBtn.addEventListener('click', function () {
+          if (busy) return;
+          busy = true;
+          // 初めて入る時は流す。BGMを止めたまま入口に戻っていたら、止めたままにする
+          if (!enteredOnce || playing) startBgm();
+          enteredOnce = true;
+          bgmBtn.classList.add('on');
+          var enter = function () {
+            gate.classList.add('gone');
+            gate.classList.remove('leaving');
+            gate.classList.remove('entering');
+            app.classList.add('open');
+            app.setAttribute('aria-hidden', 'false');
+            go('home');
+            window.scrollTo(0, 0);
+            busy = false;
+          };
+          if (reduceMotion) { enter(); return; }
+          gate.classList.add('leaving');
+          setTimeout(enter, 460);
+        });
+
+        bgmBtn.addEventListener('click', function () {
+          if (playing) stopBgm(); else startBgm();
+        });
+      })();
+    </script>
+  </body>
+</html>
